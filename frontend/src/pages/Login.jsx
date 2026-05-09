@@ -11,6 +11,8 @@ export default function Login() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', role: 'Member' });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  const [forgotMsg, setForgotMsg] = useState(false);
   const { login, register } = useAuthStore();
   const navigate = useNavigate();
 
@@ -204,12 +206,28 @@ export default function Login() {
               {isLogin && (
                 <div className="flex items-center justify-between">
                   <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" className="w-4 h-4 rounded border-neutral-300 text-primary-600" />
+                    <input
+                      type="checkbox"
+                      checked={rememberMe}
+                      onChange={(e) => setRememberMe(e.target.checked)}
+                      className="w-4 h-4 rounded border-neutral-300 text-primary-600 cursor-pointer"
+                    />
                     <span className="text-sm text-neutral-600 font-medium">Remember me</span>
                   </label>
-                  <a href="#" className="text-sm font-semibold text-primary-600 hover:text-primary-700 transition-colors">
-                    Forgot password?
-                  </a>
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => { setForgotMsg(true); setTimeout(() => setForgotMsg(false), 3000); }}
+                      className="text-sm font-semibold text-primary-600 hover:text-primary-700 transition-colors focus:outline-none"
+                    >
+                      Forgot password?
+                    </button>
+                    {forgotMsg && (
+                      <div className="absolute right-0 top-7 bg-neutral-800 text-white text-xs font-medium px-3 py-2 rounded-lg shadow-lg whitespace-nowrap z-10">
+                        📧 Contact your Admin to reset your password.
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
 

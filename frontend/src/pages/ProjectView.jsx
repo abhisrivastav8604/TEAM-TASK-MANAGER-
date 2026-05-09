@@ -5,9 +5,11 @@ import { Plus, Users, LayoutGrid } from 'lucide-react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
+import { useNavigate } from 'react-router-dom';
 
 export default function ProjectView() {
   const { user } = useAuthStore();
+  const navigate = useNavigate();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -134,7 +136,7 @@ export default function ProjectView() {
                   <Users className="w-4 h-4 text-neutral-400" />
                   <span className="font-medium">{project.members.length} Members</span>
                 </div>
-                <Button variant="ghost" className="text-xs px-3 py-1 h-auto">View Tasks</Button>
+                <Button variant="ghost" className="text-xs px-3 py-1 h-auto" onClick={() => navigate(`/tasks?project=${project._id}`)}>View Tasks</Button>
               </div>
             </Card>
           ))}

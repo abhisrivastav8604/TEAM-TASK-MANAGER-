@@ -127,9 +127,9 @@ export default function Dashboard() {
               style={{ width: `${completionRate}%` }}
             />
           </div>
-          <div className="mt-3 flex gap-4 text-xs text-neutral-500 font-medium">
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-neutral-300"></span>Not Started: {stats.totalTasks - stats.completedTasks - (stats.pendingTasks - stats.overdueTasks)}</span>
-            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400"></span>In Progress</span>
+          <div className="mt-3 flex gap-4 text-xs text-neutral-500 font-medium flex-wrap">
+            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-neutral-300"></span>To Do: {stats.pendingTasks - stats.overdueTasks > 0 ? stats.pendingTasks - stats.overdueTasks : 0}</span>
+            <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-400"></span>In Progress: {stats.pendingTasks}</span>
             <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-400"></span>Done: {stats.completedTasks}</span>
             <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-400"></span>Overdue: {stats.overdueTasks}</span>
           </div>

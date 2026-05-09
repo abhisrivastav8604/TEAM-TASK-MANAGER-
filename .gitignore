@@ -21,5 +21,3 @@ Thumbs.db
 .vscode/
 .idea/
 
-# ── MongoDB binary cache (mongodb-memory-server) ──
-.cache/

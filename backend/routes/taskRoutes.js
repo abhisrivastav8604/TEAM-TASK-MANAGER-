@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.route('/')
   .get(protect, getTasks)
-  .post(protect, admin, createTask);
+  .post(protect, createTask); // Controller handles owner/admin authorization
 
 router.route('/:id')
   .put(protect, updateTask) // Members can update status

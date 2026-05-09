@@ -42,7 +42,7 @@ export const getTasks = async (req, res) => {
 
 export const createTask = async (req, res) => {
   try {
-    const { title, description, project, assignedTo, status, deadline } = req.body;
+    const { title, description, project, assignedTo, status, deadline, priority } = req.body;
     
     const projectExists = await Project.findById(project);
     if (!projectExists) return res.status(404).json({ message: 'Project not found' });
@@ -58,6 +58,7 @@ export const createTask = async (req, res) => {
       assignedTo,
       status,
       deadline,
+      priority: priority || 'Medium',
       createdBy: req.user._id,
     });
 
@@ -75,7 +76,7 @@ export const updateTask = async (req, res) => {
     if (!task) return res.status(404).json({ message: 'Task not found' });
 
     // Check if user is assigned, or admin/project owner
-    const isAssigned = task.assignedTo.toString() === req.user._id.toString();
+    const isAssigned = task.assignedTo && task.assignedTo.toString() === req.user._id.toString();
     const isAdmin = req.user.role === 'Admin';
     const project = await Project.findById(task.project);
     const isOwner = project && project.owner.toString() === req.user._id.toString();
